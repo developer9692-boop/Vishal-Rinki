@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal ❤️ Rinki — A Beautiful Journey Together</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#f5c842;
+  --gold2:#e8a020;
+  --rose:#ff6fa8;
+  --blush:#ffb3cc;
+  --sky1:#87ceeb;
+  --sky2:#ffd4a8;
+  --sky3:#ff9a6c;
+  --deep:#1a0533;
+}
+
+html,body{width:100%;height:100%;overflow-x:hidden;font-family:'Cormorant Garamond',serif}
+
+/* ===== AUDIO BUTTON ===== */
+#audioBtn{
+  position:fixed;top:18px;right:22px;z-index:9999;
+  width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,220,150,0.7);
+  background:rgba(30,10,50,0.55);backdrop-filter:blur(8px);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .3s;box-shadow:0 0 16px rgba(245,200,66,.35)
+}
+#audioBtn:hover{background:rgba(245,200,66,.2);border-color:#f5c842;transform:scale(1.1)}
+#audioBtn svg{width:22px;height:22px;fill:#f5c842}
+
+/* ===== CLOUD OVERLAY ===== */
+#cloudOverlay{
+  position:fixed;inset:0;z-index:8888;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;overflow:hidden
+}
+.cloud-half{
+  position:absolute;width:55%;height:100%;
+  background:linear-gradient(135deg,#fff9fc 0%,#fce4ef 40%,#ffe0ea 100%);
+  transition:transform 2.2s cubic-bezier(.77,0,.18,1);
+  display:flex;align-items:center;justify-content:center
+}
+.cloud-half.left{left:0;transform:translateX(0)}
+.cloud-half.right{right:0;transform:translateX(0)}
+#cloudOverlay.open .cloud-half.left{transform:translateX(-100%)}
+#cloudOverlay.open .cloud-half.right{transform:translateX(100%)}
+
+/* Cloud puff shapes */
+.cloud-puffs{position:absolute;width:100%;height:100%;overflow:hidden}
+.cpuff{position:absolute;border-radius:50%;background:rgba(255,255,255,0.9);filter:blur(18px)}
+
+/* ===== MAIN SCENE ===== */
+#scene{
+  position:relative;min-height:100vh;width:100%;overflow:hidden;
+  background:linear-gradient(180deg,#6ec6f7 0%,#b8e4f9 30%,#d4f5c4 60%,#a8d8a0 80%,#7eb87a 100%);
+  transition:background 4s ease
+}
+
+/* ===== SKY ===== */
+#sky{
+  position:absolute;top:0;left:0;width:100%;height:55%;
+  background:linear-gradient(180deg,#1a6fa8 0%,#4ca3d4 25%,#87ceeb 55%,#b8e4f9 100%);
+  transition:background 4s ease;overflow:hidden
+}
+
+/* Sunlight rays */
+#sunRays{
+  position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:300px;height:300px;pointer-events:none
+}
+.ray{
+  position:absolute;top:50%;left:50%;width:3px;height:200px;
+  background:linear-gradient(to bottom,rgba(255,240,150,.55),transparent);
+  transform-origin:top center;border-radius:2px;
+  animation:rayPulse 3s ease-in-out infinite alternate
+}
+@keyframes rayPulse{from{opacity:.4}to{opacity:.8}}
+
+/* Stars */
+.star{
+  position:absolute;border-radius:50%;
+  background:#fff;animation:twinkle 2s ease-in-out infinite alternate
+}
+@keyframes twinkle{from{opacity:.2;transform:scale(1)}to{opacity:1;transform:scale(1.4)}}
+
+/* Shooting stars */
+.shooting{
+  position:absolute;height:2px;width:120px;
+  background:linear-gradient(to right,transparent,#fff,rgba(255,255,255,0));
+  border-radius:2px;animation:shoot 3.5s linear forwards;opacity:0
+}
+@keyframes shoot{0%{opacity:0;transform:translateX(0) translateY(0) rotate(-30deg)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateX(500px) translateY(200px) rotate(-30deg)}}
+
+/* Moving clouds */
+.mcloud{
+  position:absolute;border-radius:50px;
+  background:rgba(255,255,255,0.72);filter:blur(6px);
+  animation:cloudDrift linear infinite
+}
+@keyframes cloudDrift{from{transform:translateX(-200px)}to{transform:translateX(calc(100vw + 200px))}}
+
+/* Birds */
+.bird{
+  position:absolute;width:30px;height:12px;
+  animation:birdFly linear infinite
+}
+.bird::before,.bird::after{
+  content:'';position:absolute;top:0;width:14px;height:12px;
+  border-top:2px solid rgba(30,30,60,.6);border-radius:50% 50% 0 0
+}
+.bird::before{left:0;transform:rotate(-15deg)}
+.bird::after{right:0;transform:rotate(15deg)}
+@keyframes birdFly{from{transform:translateX(-80px) translateY(0)}to{transform:translateX(calc(100vw+80px)) translateY(-20px)}}
+
+/* ===== MOUNTAINS ===== */
+#mountains{position:absolute;bottom:40%;left:0;width:100%;height:260px;pointer-events:none}
+
+/* ===== RIVER ===== */
+#river{
+  position:absolute;bottom:22%;left:10%;width:80%;height:60px;
+  background:linear-gradient(to right,rgba(100,190,255,.6),rgba(150,220,255,.8),rgba(100,190,255,.6));
+  border-radius:50px;overflow:hidden;
+  box-shadow:0 4px 30px rgba(100,190,255,.4)
+}
+.ripple{
+  position:absolute;top:0;left:-100%;width:200%;height:100%;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0px,transparent 8px,rgba(255,255,255,.1) 16px);
+  animation:riverFlow 2.5s linear infinite
+}
+@keyframes riverFlow{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.reflection{
+  position:absolute;bottom:0;width:100%;height:30px;
+  background:linear-gradient(to bottom,transparent,rgba(255,220,150,.25));
+  animation:reflectShimmer 3s ease-in-out infinite alternate
+}
+@keyframes reflectShimmer{from{opacity:.5}to{opacity:1}}
+
+/* ===== FLOWERS & VALLEY ===== */
+#valley{position:absolute;bottom:0;left:0;width:100%;height:28%;overflow:hidden}
+.flower{position:absolute;bottom:0}
+.flower-stem{width:3px;background:linear-gradient(#5a9e3a,#3d7a28);margin:0 auto}
+.flower-head{
+  position:absolute;top:0;left:50%;transform:translate(-50%,-100%);
+  font-size:22px;animation:sway 3s ease-in-out infinite alternate
+}
+@keyframes sway{from{transform:translate(-50%,-100%) rotate(-5deg)}to{transform:translate(-50%,-100%) rotate(5deg)}}
+
+/* Trees */
+.tree{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:center}
+.tree-trunk{width:14px;background:linear-gradient(#7a4a2a,#5a3018)}
+.tree-top{
+  border-radius:50% 50% 40% 40%;
+  background:radial-gradient(circle at 40% 40%,#5aae38,#2d7a18);
+  animation:treeSway 4s ease-in-out infinite alternate
+}
+@keyframes treeSway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.tree-top.dark{background:radial-gradient(circle at 40% 40%,#3a8a28,#1a5a10)}
+
+/* ===== BUTTERFLIES ===== */
+.butterfly{
+  position:absolute;pointer-events:none;
+  animation:butterflyFly linear infinite
+}
+.bwing{
+  width:18px;height:22px;border-radius:50% 0 50% 0;
+  animation:flapWing .4s ease-in-out infinite alternate
+}
+.bwing.left{transform-origin:right center}
+.bwing.right{transform-origin:left center;transform:scaleX(-1)}
+@keyframes flapWing{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes butterflyFly{
+  0%{transform:translateX(-60px) translateY(0)}
+  25%{transform:translateX(25vw) translateY(-40px)}
+  50%{transform:translateX(50vw) translateY(10px)}
+  75%{transform:translateX(75vw) translateY(-30px)}
+  100%{transform:translateX(calc(100vw+60px)) translateY(0)}
+}
+
+/* ===== PETALS ===== */
+.petal{
+  position:fixed;top:-30px;pointer-events:none;z-index:100;
+  animation:petalFall linear infinite;font-size:18px;opacity:.85
+}
+@keyframes petalFall{
+  0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:.9}
+  100%{transform:translateY(110vh) translateX(80px) rotate(720deg);opacity:0}
+}
+
+/* ===== FLOATING HEARTS ===== */
+.fheart{
+  position:fixed;pointer-events:none;z-index:101;
+  animation:heartFloat linear infinite;font-size:20px;opacity:.8
+}
+@keyframes heartFloat{
+  0%{transform:translateY(100vh) scale(1);opacity:0}
+  10%{opacity:.8}
+  90%{opacity:.7}
+  100%{transform:translateY(-10vh) scale(1.2) translateX(40px);opacity:0}
+}
+
+/* ===== SPARKLES ===== */
+.sparkle{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  background:#fff;pointer-events:none;
+  animation:sparkleAnim 1.8s ease-in-out infinite
+}
+@keyframes sparkleAnim{
+  0%,100%{opacity:0;transform:scale(0)}
+  50%{opacity:1;transform:scale(1)}
+}
+
+/* ===== COUPLE SECTION ===== */
+#coupleSection{
+  position:relative;z-index:10;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 20px 60px
+}
+
+.couple-row{
+  display:flex;align-items:flex-end;justify-content:center;gap:40px;
+  width:100%;max-width:900px;flex-wrap:wrap
+}
+
+.person-card{
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  opacity:0;transform:translateY(40px);
+  transition:opacity 1s ease,transform 1s ease
+}
+.person-card.show{opacity:1;transform:translateY(0)}
+.person-card.from-left{transform:translateX(-120px) translateY(0)}
+.person-card.from-right{transform:translateX(120px) translateY(0)}
+.person-card.from-left.show,.person-card.from-right.show{transform:translateX(0) translateY(0)}
+
+.img-wrapper{
+  position:relative;width:200px;height:200px;
+  border-radius:50%;
+  box-shadow:0 0 0 4px rgba(245,200,66,.5),0 0 40px rgba(245,200,66,.3),0 0 80px rgba(255,107,168,.2);
+  overflow:visible
+}
+.img-wrapper::before{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  background:conic-gradient(#f5c842,#ff6fa8,#f5c842,#ff6fa8,#f5c842);
+  z-index:-1;animation:spinGlow 4s linear infinite
+}
+@keyframes spinGlow{to{transform:rotate(360deg)}}
+.img-wrapper::after{
+  content:'';position:absolute;inset:-12px;border-radius:50%;
+  background:conic-gradient(transparent 60%,rgba(245,200,66,.35) 80%,transparent 100%);
+  z-index:-1;animation:spinGlow 6s linear infinite reverse
+}
+.img-wrapper img{
+  width:100%;height:100%;object-fit:cover;border-radius:50%;
+  display:block;position:relative;z-index:1
+}
+
+.person-name{
+  font-family:'Cinzel',serif;font-size:1.5rem;font-weight:600;
+  color:#f5c842;text-shadow:0 0 20px rgba(245,200,66,.6),0 2px 8px rgba(0,0,0,.4);
+  letter-spacing:.12em
+}
+
+/* Love center */
+.love-center{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:0 10px;z-index:5
+}
+.heart-big{
+  font-size:64px;
+  animation:heartbeat 1.2s ease-in-out infinite;
+  filter:drop-shadow(0 0 18px rgba(255,107,168,.8))
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  14%{transform:scale(1.18)}
+  28%{transform:scale(1)}
+  42%{transform:scale(1.12)}
+  70%{transform:scale(1)}
+}
+
+/* Main title */
+#mainTitle{
+  font-family:'Great Vibes',cursive;font-size:clamp(3rem,8vw,6rem);
+  background:linear-gradient(135deg,#f5c842,#ffe082,#f5c842,#e8a020);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-shadow:none;
+  filter:drop-shadow(0 4px 20px rgba(245,200,66,.5));
+  text-align:center;margin-top:36px;line-height:1.1;
+  opacity:0;transform:scale(.8);
+  transition:opacity 1.2s ease,transform 1.2s ease
+}
+#mainTitle.show{opacity:1;transform:scale(1)}
+
+#subtitle{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,3vw,1.5rem);
+  font-style:italic;color:rgba(255,220,180,.85);letter-spacing:.2em;
+  text-align:center;margin-top:12px;
+  opacity:0;
+  transition:opacity 1.4s ease .3s
+}
+#subtitle.show{opacity:1}
+
+/* Glassy quote card */
+.glass-card{
+  background:rgba(255,255,255,.08);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,220,150,.25);border-radius:24px;
+  padding:30px 40px;max-width:600px;width:90%;margin-top:44px;
+  text-align:center;
+  box-shadow:0 8px 40px rgba(0,0,0,.2),inset 0 0 30px rgba(255,200,100,.05);
+  opacity:0;transform:translateY(30px);
+  transition:opacity 1.2s ease .6s,transform 1.2s ease .6s
+}
+.glass-card.show{opacity:1;transform:translateY(0)}
+.glass-card p{
+  font-family:'Cormorant Garamond',serif;font-size:1.15rem;
+  font-style:italic;color:rgba(255,240,200,.9);line-height:1.8;letter-spacing:.05em
+}
+.glass-card cite{
+  display:block;margin-top:14px;font-size:.9rem;
+  color:rgba(245,200,66,.7);letter-spacing:.15em;font-style:normal
+}
+
+/* Heart orbit particles */
+.orbit-heart{
+  position:absolute;font-size:14px;opacity:.8;
+  animation:orbit linear infinite
+}
+@keyframes orbit{from{transform:rotate(0deg) translateX(110px) rotate(0deg)}to{transform:rotate(360deg) translateX(110px) rotate(-360deg)}}
+
+/* ===== FOOTER HEART TRAIL ===== */
+#footer{
+  position:relative;z-index:10;text-align:center;padding:30px;
+  color:rgba(255,220,180,.6);font-size:.9rem;letter-spacing:.15em;
+  font-family:'Cormorant Garamond',serif;font-style:italic
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .img-wrapper{width:140px;height:140px}
+  .couple-row{gap:20px}
+  .heart-big{font-size:44px}
+  .glass-card{padding:20px 22px}
+}
+
+/* Day/evening toggle backdrop */
+body.evening #sky{background:linear-gradient(180deg,#1a1035 0%,#4a1a6a 25%,#a0386a 55%,#e8744e 80%,#f5a86a 100%)}
+body.evening #scene{background:linear-gradient(180deg,#4a1a6a 0%,#a0386a 25%,#e8744e 55%,#c8a060 75%,#7eb87a 100%)}
+body.evening #river{background:linear-gradient(to right,rgba(220,120,60,.5),rgba(255,160,80,.7),rgba(220,120,60,.5))}
+
+/* ===== TAP TO PLAY PROMPT ===== */
+#tapPrompt{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:9999;
+  background:rgba(30,10,50,0.72);backdrop-filter:blur(12px);
+  border:1.5px solid rgba(245,200,66,0.55);border-radius:50px;
+  padding:12px 28px;
+  display:flex;align-items:center;gap:10px;
+  color:#f5c842;font-family:'Cormorant Garamond',serif;font-size:1.05rem;
+  letter-spacing:.08em;
+  box-shadow:0 0 24px rgba(245,200,66,.2);
+  cursor:pointer;
+  animation:promptPulse 2s ease-in-out infinite;
+  transition:opacity .5s ease,transform .5s ease;
+}
+#tapPrompt.hidden{opacity:0;transform:translateX(-50%) translateY(20px);pointer-events:none}
+#tapPrompt .tp-icon{font-size:1.4rem;animation:tapBounce 1.2s ease-in-out infinite}
+@keyframes promptPulse{
+  0%,100%{box-shadow:0 0 24px rgba(245,200,66,.2)}
+  50%{box-shadow:0 0 38px rgba(245,200,66,.45),0 0 60px rgba(255,107,168,.2)}
+}
+@keyframes tapBounce{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+}
+</style>
+</head>
+<body>
+
+<!-- Audio -->
+<audio id="bgMusic" loop src="heartbeat.mp3" preload="auto"></audio>
+
+<!-- Audio Button -->
+<button id="audioBtn" title="Toggle Music" onclick="toggleMusic()">
+  <svg id="iconPlay" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+  <svg id="iconPause" viewBox="0 0 24 24" style="display:none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+</button>
+
+<!-- Cloud Opening Overlay -->
+<div id="cloudOverlay">
+  <div class="cloud-half left">
+    <div class="cloud-puffs" id="leftPuffs"></div>
+  </div>
+  <div class="cloud-half right">
+    <div class="cloud-puffs" id="rightPuffs"></div>
+  </div>
+</div>
+
+<!-- Main Scene -->
+<div id="scene">
+
+  <!-- Sky -->
+  <div id="sky">
+    <div id="sunRays"></div>
+    <canvas id="starsCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  </div>
+
+  <!-- Mountains (SVG) -->
+  <div id="mountains">
+    <svg viewBox="0 0 1440 260" preserveAspectRatio="none" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Far mountains -->
+      <polygon points="0,260 200,60 400,260" fill="#8ab4c8" opacity=".6"/>
+      <polygon points="150,260 380,30 620,260" fill="#9abdce" opacity=".7"/>
+      <polygon points="350,260 580,80 800,260" fill="#aacad8" opacity=".65"/>
+      <polygon points="600,260 800,50 1000,260" fill="#9abccc" opacity=".7"/>
+      <polygon points="800,260 1050,20 1250,260" fill="#8ab0c5" opacity=".65"/>
+      <polygon points="1100,260 1300,70 1440,260" fill="#9abac8" opacity=".6"/>
+      <!-- Snow caps -->
+      <polygon points="200,60 215,90 185,90" fill="white" opacity=".9"/>
+      <polygon points="380,30 400,72 360,72" fill="white" opacity=".9"/>
+      <polygon points="580,80 596,110 564,110" fill="white" opacity=".9"/>
+      <polygon points="800,50 820,88 780,88" fill="white" opacity=".9"/>
+      <polygon points="1050,20 1072,65 1028,65" fill="white" opacity=".9"/>
+      <polygon points="1300,70 1316,100 1284,100" fill="white" opacity=".9"/>
+      <!-- Closer mountains green -->
+      <polygon points="0,260 300,120 600,260" fill="#5a9e3a" opacity=".8"/>
+      <polygon points="400,260 700,100 1000,260" fill="#4a8e2a" opacity=".85"/>
+      <polygon points="850,260 1100,130 1440,260" fill="#5aae3a" opacity=".8"/>
+    </svg>
+  </div>
+
+  <!-- River -->
+  <div id="river">
+    <div class="ripple"></div>
+    <div class="ripple" style="animation-delay:-1.2s;opacity:.6"></div>
+    <div class="reflection"></div>
+  </div>
+
+  <!-- Valley / Flowers -->
+  <div id="valley" id="valley"></div>
+
+  <!-- Sparkles container -->
+  <div id="sparkleContainer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+
+  <!-- Couple Section -->
+  <div id="coupleSection">
+
+    <!-- Names Title -->
+    <h1 id="mainTitle">Vishal ❤️ Rinki</h1>
+    <p id="subtitle">~ A Beautiful Journey Together ~</p>
+
+    <!-- Couple Row -->
+    <div class="couple-row" style="margin-top:44px">
+
+      <!-- Vishal -->
+      <div class="person-card from-left" id="vishalCard">
+        <div class="img-wrapper" id="vishalWrapper">
+          <img src="loveboy.png" alt="Vishal" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><circle cx=%22100%22 cy=%22100%22 r=%22100%22 fill=%22%23667eea%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2264%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>👦</text></svg>'">
+        </div>
+        <div class="person-name">Vishal</div>
+      </div>
+
+      <!-- Heart Center -->
+      <div class="love-center">
+        <div class="heart-big">❤️</div>
+      </div>
+
+      <!-- Rinki -->
+      <div class="person-card from-right" id="rinkiCard">
+        <div class="img-wrapper" id="rinkiWrapper">
+          <img src="lovegirl.png" alt="Rinki" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><circle cx=%22100%22 cy=%22100%22 r=%22100%22 fill=%22%23f093fb%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2264%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>👧</text></svg>'">
+        </div>
+        <div class="person-name">Rinki</div>
+      </div>
+
+    </div>
+
+    <!-- Quote Card -->
+    <div class="glass-card" id="quoteCard">
+      <p>"Two hearts, one soul — where your laughter is my music<br>and your smile is my sunrise every single day."</p>
+      <cite>— Forever & Always ❤️</cite>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div id="footer">Made with ❤️ &nbsp;|&nbsp; Vishal &amp; Rinki &nbsp;|&nbsp; Forever Together</div>
+
+</div>
+
+<script>
+// ======= MUSIC =======
+const music = document.getElementById('bgMusic');
+const iconPlay = document.getElementById('iconPlay');
+const iconPause = document.getElementById('iconPause');
+let playing = false;
+
+const tapPrompt = document.getElementById('tapPrompt');
+
+function hideTapPrompt(){
+  tapPrompt.classList.add('hidden');
+}
+
+function startMusicFromPrompt(){
+  music.play().then(()=>{
+    playing=true;
+    iconPlay.style.display='none';
+    iconPause.style.display='';
+    hideTapPrompt();
+  }).catch(()=>{});
+}
+
+function tryAutoplay(){
+  // Try to autoplay immediately
+  music.play().then(()=>{
+    playing=true;
+    iconPlay.style.display='none';
+    iconPause.style.display='';
+    hideTapPrompt();
+  }).catch(()=>{
+    // Autoplay blocked by browser — show the tap prompt
+    tapPrompt.classList.remove('hidden');
+  });
+}
+
+function toggleMusic(){
+  if(playing){music.pause();playing=false;iconPlay.style.display='';iconPause.style.display='none'}
+  else{music.play();playing=true;iconPlay.style.display='none';iconPause.style.display=''}
+}
+
+// ======= CLOUD PUFFS =======
+function makePuffs(containerId, side){
+  const c = document.getElementById(containerId);
+  for(let i=0;i<18;i++){
+    const d = document.createElement('div');
+    d.className='cpuff';
+    const size = 80+Math.random()*160;
+    d.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;opacity:${.4+Math.random()*.5}`;
+    c.appendChild(d);
+  }
+}
+makePuffs('leftPuffs','left');
+makePuffs('rightPuffs','right');
+
+// ======= CLOUD OPEN =======
+setTimeout(()=>{
+  document.getElementById('cloudOverlay').classList.add('open');
+  tryAutoplay();
+  setTimeout(revealScene,2400);
+},600);
+
+// ======= REVEAL SCENE =======
+function revealScene(){
+  buildSky();
+  buildMovingClouds();
+  buildBirds();
+  buildButterflies();
+  buildValley();
+  buildSparkles();
+  startPetals();
+  startFloatingHearts();
+  buildSunRays();
+  startOrbitHearts();
+  setTimeout(()=>{
+    document.getElementById('vishalCard').classList.add('show');
+    setTimeout(()=>document.getElementById('rinkiCard').classList.add('show'),200);
+    setTimeout(()=>document.getElementById('mainTitle').classList.add('show'),500);
+    setTimeout(()=>document.getElementById('subtitle').classList.add('show'),700);
+    setTimeout(()=>document.getElementById('quoteCard').classList.add('show'),1000);
+  },200);
+  startDayEveningCycle();
+  startShootingStars();
+}
+
+// ======= STARS =======
+function buildSky(){
+  const canvas = document.getElementById('starsCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = document.getElementById('sky').offsetHeight;
+  for(let i=0;i<180;i++){
+    const x=Math.random()*canvas.width, y=Math.random()*canvas.height;
+    const r=Math.random()*1.8+.3;
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,255,255,${Math.random()*.8+.2})`;ctx.fill();
+  }
+}
+
+// ======= SUN RAYS =======
+function buildSunRays(){
+  const cont = document.getElementById('sunRays');
+  const n = 16;
+  for(let i=0;i<n;i++){
+    const r = document.createElement('div');
+    r.className='ray';
+    const angle = (360/n)*i;
+    const len = 120+Math.random()*100;
+    r.style.cssText=`transform:translateX(-50%) rotate(${angle}deg);height:${len}px;animation-delay:${Math.random()*3}s;opacity:${.2+Math.random()*.4}`;
+    cont.appendChild(r);
+  }
+}
+
+// ======= MOVING CLOUDS =======
+function buildMovingClouds(){
+  const sky = document.getElementById('sky');
+  const clouds=[
+    {w:180,h:60,top:'10%',dur:28,delay:0,opacity:.72},
+    {w:240,h:70,top:'22%',dur:38,delay:-12,opacity:.6},
+    {w:140,h:50,top:'5%',dur:22,delay:-5,opacity:.8},
+    {w:300,h:80,top:'32%',dur:48,delay:-20,opacity:.55},
+    {w:160,h:55,top:'18%',dur:32,delay:-8,opacity:.65},
+  ];
+  clouds.forEach(c=>{
+    const el=document.createElement('div');
+    el.className='mcloud';
+    el.style.cssText=`width:${c.w}px;height:${c.h}px;top:${c.top};opacity:${c.opacity};animation-duration:${c.dur}s;animation-delay:${c.delay}s`;
+    sky.appendChild(el);
+  });
+}
+
+// ======= BIRDS =======
+function buildBirds(){
+  const sky=document.getElementById('sky');
+  const birds=[{top:'18%',dur:18,delay:0},{top:'28%',dur:24,delay:-9},{top:'12%',dur:20,delay:-5},{top:'35%',dur:28,delay:-14}];
+  birds.forEach(b=>{
+    const el=document.createElement('div');
+    el.className='bird';
+    el.style.cssText=`top:${b.top};animation-duration:${b.dur}s;animation-delay:${b.delay}s`;
+    sky.appendChild(el);
+  });
+}
+
+// ======= BUTTERFLIES =======
+function buildButterflies(){
+  const scene=document.getElementById('scene');
+  const colors=['#ff9ef5','#ffcc66','#99eeff','#ff7eb3','#aaff99'];
+  for(let i=0;i<6;i++){
+    const c=colors[i%colors.length];
+    const el=document.createElement('div');
+    el.className='butterfly';
+    el.style.cssText=`top:${30+Math.random()*40}%;animation-duration:${18+Math.random()*16}s;animation-delay:${Math.random()*-20}s`;
+    el.innerHTML=`<div style="display:flex;align-items:center">
+      <div class="bwing left" style="background:${c};opacity:.82;border-radius:50% 0 50% 0"></div>
+      <div style="width:4px;height:12px;background:${c};border-radius:2px;opacity:.6"></div>
+      <div class="bwing right" style="background:${c};opacity:.82;border-radius:0 50% 0 50%"></div>
+    </div>`;
+    scene.appendChild(el);
+  }
+}
+
+// ======= VALLEY / FLOWERS / TREES =======
+function buildValley(){
+  const v=document.getElementById('valley');
+  v.style.background='linear-gradient(180deg,#7ec855 0%,#5aaa3a 60%,#3a8a20 100%)';
+
+  // Flowers
+  const flowerEmojis=['🌸','🌺','🌷','💐','🌼','🌻','🌹'];
+  for(let i=0;i<28;i++){
+    const f=document.createElement('div');
+    f.className='flower';
+    const h=28+Math.random()*40;
+    const em=flowerEmojis[Math.floor(Math.random()*flowerEmojis.length)];
+    f.style.cssText=`left:${Math.random()*98}%;bottom:0`;
+    f.innerHTML=`<div class="flower-stem" style="height:${h}px"></div><div class="flower-head" style="animation-delay:${Math.random()*3}s">${em}</div>`;
+    v.appendChild(f);
+  }
+
+  // Trees
+  const treePositions=[3,12,22,38,55,70,80,92];
+  treePositions.forEach((lp,i)=>{
+    const t=document.createElement('div');
+    t.className='tree';
+    const th=60+Math.random()*50, tw=45+Math.random()*30;
+    t.style.cssText=`left:${lp}%;bottom:0`;
+    t.innerHTML=`<div class="tree-top ${i%2?'dark':''}" style="width:${tw}px;height:${tw*1.2}px;animation-delay:${Math.random()*2}s"></div><div class="tree-trunk" style="height:${th}px"></div>`;
+    v.appendChild(t);
+  });
+}
+
+// ======= SPARKLES =======
+function buildSparkles(){
+  const c=document.getElementById('sparkleContainer');
+  for(let i=0;i<40;i++){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${3+Math.random()*6}px;height:${3+Math.random()*6}px;animation-delay:${Math.random()*3}s;animation-duration:${1.2+Math.random()*2}s;background:${Math.random()>.5?'#fff':'#f5c842'}`;
+    c.appendChild(s);
+  }
+}
+
+// ======= PETALS =======
+const petalEmojis=['🌸','🌺','🌷','🍀','🌼'];
+function startPetals(){
+  function spawnPetal(){
+    const p=document.createElement('div');
+    p.className='petal';
+    p.textContent=petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    p.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*16}px;animation-duration:${5+Math.random()*6}s;animation-delay:0s`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),12000);
+  }
+  setInterval(spawnPetal,700);
+}
+
+// ======= FLOATING HEARTS =======
+function startFloatingHearts(){
+  const hearts=['❤️','💕','💖','💗','💓','💝','💞'];
+  function spawnHeart(){
+    const h=document.createElement('div');
+    h.className='fheart';
+    h.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.cssText=`left:${Math.random()*96}%;font-size:${14+Math.random()*18}px;animation-duration:${6+Math.random()*8}s;animation-delay:0s`;
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),14000);
+  }
+  setInterval(spawnHeart,900);
+}
+
+// ======= ORBIT HEARTS around images =======
+function startOrbitHearts(){
+  ['vishalWrapper','rinkiWrapper'].forEach((id,idx)=>{
+    const wrap=document.getElementById(id);
+    const n=5;
+    for(let i=0;i<n;i++){
+      const oh=document.createElement('div');
+      oh.className='orbit-heart';
+      oh.textContent='💖';
+      oh.style.cssText=`animation-duration:${3+i*.6}s;animation-delay:${(360/n*i)/360*(3+i*.6)}s;font-size:${10+i*2}px;left:50%;top:50%;transform-origin:center`;
+      wrap.appendChild(oh);
+    }
+  });
+}
+
+// ======= SHOOTING STARS =======
+function startShootingStars(){
+  function spawnShooting(){
+    const s=document.createElement('div');
+    s.className='shooting';
+    s.style.cssText=`left:${Math.random()*60}%;top:${Math.random()*35}%;animation-duration:${1.5+Math.random()*2}s`;
+    document.getElementById('sky').appendChild(s);
+    setTimeout(()=>s.remove(),4000);
+  }
+  setInterval(spawnShooting,3200+Math.random()*2000);
+}
+
+// ======= DAY / EVENING CYCLE =======
+function startDayEveningCycle(){
+  let evening=false;
+  setInterval(()=>{
+    evening=!evening;
+    document.body.classList.toggle('evening',evening);
+  },18000);
+}
+
+// ======= RESIZE =======
+window.addEventListener('resize',()=>{
+  const canvas=document.getElementById('starsCanvas');
+  if(canvas){canvas.width=window.innerWidth;canvas.height=document.getElementById('sky').offsetHeight;buildSky();}
+});
+
+// ======= AUTOPLAY ON INTERACTION =======
+// Fires once on ANY user interaction if music hasn't started yet
+function handleFirstInteraction(){
+  if(!playing){
+    music.play().then(()=>{
+      playing=true;
+      iconPlay.style.display='none';
+      iconPause.style.display='';
+      hideTapPrompt();
+    }).catch(()=>{});
+  }
+}
+document.addEventListener('click', handleFirstInteraction, {once:true});
+document.addEventListener('touchstart', handleFirstInteraction, {once:true});
+document.addEventListener('keydown', handleFirstInteraction, {once:true});
+</script>
+<!-- Tap to Play Music Prompt -->
+<div id="tapPrompt" onclick="startMusicFromPrompt()" title="Click to play music">
+  <span class="tp-icon">🎵</span>
+  <span>Tap to play music</span>
+</div>
+
+</body>
+</html>
